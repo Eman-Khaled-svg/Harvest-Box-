@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Harvest Box — Organic Meal-Prep Subscription</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Public+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+<style type="text/tailwindcss">
+  @theme {
+    --font-display: 'Fraunces', serif;
+    --font-body: 'Public Sans', sans-serif;
+    --font-stamp: 'Space Mono', monospace;
+  }
+</style>
+
+<style>
+  html{scroll-behavior:smooth;}
+  body{font-family:'Public Sans',sans-serif;}
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001ms !important; transition-duration:0.001ms !important;}
+  }
+  .grain{
+    position:fixed;inset:0;pointer-events:none;z-index:999;opacity:.035;mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .hero-bg-grid{
+    background-image:
+      linear-gradient(rgba(232,220,196,.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(232,220,196,.05) 1px, transparent 1px);
+    background-size:48px 48px;
+  }
+  /* crate-count mini bars reflect selection state via sibling class */
+  .portion-card[aria-pressed="true"] .crate-bar{ background-color:#C98A2B; }
+  .portion-card[aria-pressed="true"]{
+    background-color:#1F3024 !important;
+    border-color:#1F3024 !important;
+  }
+  .portion-card[aria-pressed="true"] h3,
+  .portion-card[aria-pressed="true"] .price-text{ color:#F5EFDE !important; }
+  .portion-card[aria-pressed="true"] .desc-text{ color:#c9c0a6 !important; }
+  .portion-card[aria-pressed="true"] .check-badge{
+    border-color:#C98A2B !important; background-color:#C98A2B !important; color:#162219 !important;
+  }
+  .portion-card[aria-pressed="true"]{ box-shadow:5px 6px 0 #C98A2B; }
+
+  .field-input:invalid:not(:placeholder-shown){ border-color:#8C2F39; }
+  .field-input:invalid:not(:placeholder-shown) ~ .err-msg{ display:block; }
+</style>
+</head>
+<body class="bg-[#FAF7F0] text-[#21281F] antialiased">
+<div class="grain"></div>
+
+<!-- ============ HEADER ============ -->
+<header class="sticky top-0 z-50 bg-[#FAF7F0] border-b-2 border-[#1F3024]">
+  <div class="max-w-[1180px] mx-auto flex items-center justify-between px-6 py-4">
+    <div class="flex items-center gap-2.5 font-display font-bold text-xl">
+      <span class="w-[30px] h-[30px] rounded-full border-2 border-[#1F3024] flex items-center justify-center font-stamp text-[0.65rem] font-bold text-[#8C2F39] -rotate-[8deg]">HB</span>
+      Harvest Box
+    </div>
+    <a href="#shipping" class="font-stamp text-[0.8rem] font-bold uppercase tracking-wider px-5 py-2.5 bg-[#1F3024] text-[#F5EFDE] rounded hover:bg-[#8C2F39] transition-colors">
+      Start subscription
+    </a>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="relative py-16 md:py-24 bg-[#1F3024] text-[#F5EFDE] overflow-hidden hero-bg-grid">
+  <div class="max-w-[1180px] mx-auto px-6 relative z-10 grid md:grid-cols-[1.1fr_0.9fr] gap-10 md:gap-14 items-center">
+    <div>
+      <span class="inline-flex items-center gap-2 font-stamp text-[0.72rem] font-bold uppercase tracking-[0.14em] text-[#C98A2B] border border-[#C98A2B] px-3.5 py-1.5 rounded-full mb-5">
+        <span class="text-[0.6rem]">●</span>Certified organic · packed weekly
+      </span>
+      <h1 class="font-display font-bold text-[2.6rem] md:text-[4.1rem] leading-[1.04] tracking-tight mb-5">
+        Real food,<br>packed like it <em class="italic font-medium text-[#6B8F47]">matters</em>.
+      </h1>
+      <p class="text-lg max-w-[480px] text-[#D6CDB6] mb-8">
+        Pre-portioned organic meals, picked from small farms and packed within 24 hours of harvest. Pick your portions, set your delivery day, done.
+      </p>
+      <div class="flex gap-4 flex-wrap items-center">
+        <a href="#portions" class="font-stamp font-bold uppercase tracking-wide text-[0.85rem] bg-[#C98A2B] text-[#162219] px-7 py-3.5 rounded shadow-[4px_4px_0_#162219] hover:shadow-[6px_6px_0_#162219] hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0 active:translate-y-0 active:shadow-none transition-all inline-block">
+          Choose your box
+        </a>
+        <a href="#steps" class="text-[0.92rem] font-semibold border-b border-[#6B8F47] text-[#F5EFDE] pb-0.5">See how it works</a>
+      </div>
+    </div>
+
+    <div class="relative h-[340px] md:h-[420px] hidden md:block" aria-hidden="true">
+      <div class="absolute top-0 right-[30px] z-30 rotate-3 bg-[#E8DCC4] border-2 border-[#162219] rounded p-5 w-[230px] shadow-[6px_8px_0_rgba(0,0,0,.25)] text-[#21281F]">
+        <span class="font-stamp text-[0.65rem] font-bold uppercase tracking-wider text-[#8C2F39] block mb-1.5">Lot 014 — Greens</span>
+        <h4 class="font-display text-lg font-semibold mb-1">Charred broccoli & farro</h4>
+        <p class="text-[0.82rem] text-[#5b5343]">Harvested Tue, packed Wed</p>
+      </div>
+      <div class="absolute top-[140px] right-[140px] z-20 -rotate-[5deg] bg-[#FAF7F0] border-2 border-[#162219] rounded p-5 w-[230px] shadow-[6px_8px_0_rgba(0,0,0,.25)] text-[#21281F]">
+        <span class="font-stamp text-[0.65rem] font-bold uppercase tracking-wider text-[#8C2F39] block mb-1.5">Lot 009 — Grain</span>
+        <h4 class="font-display text-lg font-semibold mb-1">Lemon herb chickpea bowl</h4>
+        <p class="text-[0.82rem] text-[#5b5343]">Single-origin olive oil</p>
+      </div>
+      <div class="absolute top-[265px] right-[10px] z-10 -rotate-2 bg-[#6B8F47] border-2 border-[#162219] rounded p-5 w-[230px] shadow-[6px_8px_0_rgba(0,0,0,.25)] text-[#FAF7F0]">
+        <span class="font-stamp text-[0.65rem] font-bold uppercase tracking-wider text-[#F5EFDE] block mb-1.5">Lot 022 — Root</span>
+        <h4 class="font-display text-lg font-semibold mb-1">Roast carrot & tahini</h4>
+        <p class="text-[0.82rem] text-[#e4ecd9]">No seed oils, ever</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STEPS (ONBOARDING GRID) ============ -->
+<section class="py-16 md:py-22 bg-[#F5EFDE] border-t-2 border-b-2 border-[#1F3024]" id="steps">
+  <div class="max-w-[1180px] mx-auto px-6">
+    <div class="max-w-[620px] mb-12">
+      <span class="font-stamp text-[0.75rem] font-bold uppercase tracking-[0.12em] text-[#8C2F39] block mb-3">Getting your first box</span>
+      <h2 class="font-display font-bold text-[1.9rem] md:text-[2.7rem] leading-tight mb-3">From farm crate to fridge in four moves.</h2>
+      <p class="text-[#5b5343] text-[1.04rem]">No call center, no commitment letter — just the order it actually happens in.</p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 border-2 border-[#1F3024] rounded overflow-hidden">
+      <div class="p-8 bg-[#FAF7F0] border-b-2 sm:border-r-2 lg:border-b-0 border-[#1F3024]">
+        <div class="w-[54px] h-[54px] rounded-full border-2 border-[#1F3024] flex items-center justify-center font-stamp font-bold text-base text-[#1F3024] -rotate-[4deg] mb-5">01</div>
+        <h3 class="font-display text-lg font-semibold mb-2.5">Pick your portions</h3>
+        <p class="text-[0.92rem] text-[#5b5343]">Tell us how many people you're feeding. We size every crate to match.</p>
+      </div>
+      <div class="p-8 bg-[#FAF7F0] border-b-2 lg:border-r-2 lg:border-b-0 border-[#1F3024]">
+        <div class="w-[54px] h-[54px] rounded-full border-2 border-[#C98A2B] bg-[#C98A2B] flex items-center justify-center font-stamp font-bold text-base text-[#162219] mb-5">02</div>
+        <h3 class="font-display text-lg font-semibold mb-2.5">Set your rhythm</h3>
+        <p class="text-[0.92rem] text-[#5b5343]">Weekly or fortnightly delivery — change it anytime from your account.</p>
+      </div>
+      <div class="p-8 bg-[#FAF7F0] sm:border-r-2 lg:border-r-2 border-[#1F3024]">
+        <div class="w-[54px] h-[54px] rounded-full border-2 border-[#1F3024] flex items-center justify-center font-stamp font-bold text-base text-[#1F3024] rotate-[4deg] mb-5">03</div>
+        <h3 class="font-display text-lg font-semibold mb-2.5">We pack same-week</h3>
+        <p class="text-[0.92rem] text-[#5b5343]">Meals are portioned and sealed within 24 hours of farm pickup.</p>
+      </div>
+      <div class="p-8 bg-[#FAF7F0]">
+        <div class="w-[54px] h-[54px] rounded-full border-2 border-[#1F3024] flex items-center justify-center font-stamp font-bold text-base text-[#1F3024] -rotate-[4deg] mb-5">04</div>
+        <h3 class="font-display text-lg font-semibold mb-2.5">It lands chilled</h3>
+        <p class="text-[0.92rem] text-[#5b5343]">Insulated crate, ice packs included, no signature required.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PORTION SELECTION ============ -->
+<section class="py-16 md:py-22" id="portions">
+  <div class="max-w-[1180px] mx-auto px-6">
+    <div class="max-w-[620px] mb-12">
+      <span class="font-stamp text-[0.75rem] font-bold uppercase tracking-[0.12em] text-[#8C2F39] block mb-3">Step one — portions</span>
+      <h2 class="font-display font-bold text-[1.9rem] md:text-[2.7rem] leading-tight mb-3">How many crates does your week need?</h2>
+      <p class="text-[#5b5343] text-[1.04rem]">Each portion feeds one person, two meals a day. Switch anytime before your next pack date.</p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4" role="group" aria-label="Portion size selection">
+
+      <button type="button" class="portion-card relative text-left bg-[#FAF7F0] border-2 border-[#cfc3a5] rounded p-6 pt-7 transition-all hover:-translate-y-1 hover:border-[#6B8F47]" data-portions="4" data-price="540">
+        <span class="check-badge absolute top-4 right-4 w-[22px] h-[22px] rounded-full border-2 border-[#cfc3a5] flex items-center justify-center text-[0.7rem] text-transparent">✓</span>
+        <span class="flex gap-1.5 mb-5">
+          <span class="crate-bar w-[9px] h-3.5 bg-[#cfc3a5] rounded-[1px]"></span>
+          <span class="crate-bar w-[9px] h-3.5 bg-[#cfc3a5] rounded-[1px]"></span>
+          <span class="crate-bar w-[9px] h-3.5 bg-[#cfc3a5] rounded-[1px]"></span>
+          <span class="crate-bar w-[9px] h-3.5 bg-[#cfc3a5] rounded-[1px]"></span>
+        </span>
+        <h3 class="font-display text-2xl font-bold mb-1">4 portions</h3>
+        <p class="desc-text text-[0.85rem] text-[#5b5343] mb-4">Good for one person, light week.</p>
+        <p class="price-text font-stamp font-bold text-[1.05rem] text-[#1F3024]">540 EGP <span class="text-[0.72rem] text-[#857c64] font-normal">/ week</span></p>
+      </button>
+
+      <button type="button" class="portion-card relative text-left bg-[#FAF7F0] border-2 border-[#cfc3a5] rounded p-6 pt-7 transition-all hover:-translate-y-1 hover:border-[#6B8F47]" data-portions="8" data-price="980" aria-pressed="true">
+        <span class="check-badge absolute top-4 right-4 w-[22px] h-[22px] rounded-full border-2 border-[#cfc3a5] flex items-center justify-center text-[0.7rem] text-transparent">✓</span>
+        <span class="flex gap-1.5 mb-5">
+          <span class="crate-bar w-[9px] h-3.5 bg-[#cfc3a5] rounded-[1px]"></span>
+          <span class="crate-bar w-[9px] h-3.5 bg-[#cfc3a5] rounded-[1px]"></span>
+          <span class="crate-bar w-[9px] h-3.5 bg-[#cfc3a5] rounded-[1px]"></span>
+          <span class="crate-bar w-[9px] h-3.5 bg-[#cfc3a5] rounded-[1px]"></span>
+        </span>
+        <h3 class="font-display text-2xl font-bold mb-1">8 portions</h3>
+        <p class="desc-text text-[0.85rem] text-[#5b5343] mb-4">One person, full week — most popular.</p>
+        <p class="price-text font-stamp font-bold text-[1.05rem] text-[#1F3024]">980 EGP <span class="text-[0.72rem] text-[#857c64] font-normal">/ week</span></p>
+      </button>
+
+      <button type="button" class="portion-card relative text-left bg-[#FAF7F0] border-2 border-[#cfc3a5] rounded p-6 pt-7 transition-all hover:-translate-y-1 hover:border-[#6B8F47]" data-portions="12" data-price="1390">
+        <span class="check-badge absolute top-4 right-4 w-[22px] h-[22px] rounded-full border-2 border-[#cfc3a5] flex items-center justify-center text-[0.7rem] text-transparent">✓</span>
+        <span class="flex gap-1.5 mb-5">
+          <span class="crate-bar w-[9px] h-3.5 bg-[#cfc3a5] rounded-[1px]"></span>
+          <span class="crate-bar w-[9px] h-3.5 bg-[#cfc3a5] rounded-[1px]"></span>
+          <span class="crate-bar w-[9px] h-3.5 bg-[#cfc3a5] rounded-[1px]"></span>
+          <span class="crate-bar w-[9px] h-3.5 bg-[#cfc3a5] rounded-[1px]"></span>
+        </span>
+        <h3 class="font-display text-2xl font-bold mb-1">12 portions</h3>
+        <p class="desc-text text-[0.85rem] text-[#5b5343] mb-4">Two people, light overlap.</p>
+        <p class="price-text font-stamp font-bold text-[1.05rem] text-[#1F3024]">1,390 EGP <span class="text-[0.72rem] text-[#857c64] font-normal">/ week</span></p>
+      </button>
+
+      <button type="button" class="portion-card relative text-left bg-[#FAF7F0] border-2 border-[#cfc3a5] rounded p-6 pt-7 transition-all hover:-translate-y-1 hover:border-[#6B8F47]" data-portions="16" data-price="1760">
+        <span class="check-badge absolute top-4 right-4 w-[22px] h-[22px] rounded-full border-2 border-[#cfc3a5] flex items-center justify-center text-[0.7rem] text-transparent">✓</span>
+        <span class="flex gap-1.5 mb-5">
+          <span class="crate-bar w-[9px] h-3.5 bg-[#cfc3a5] rounded-[1px]"></span>
+          <span class="crate-bar w-[9px] h-3.5 bg-[#cfc3a5] rounded-[1px]"></span>
+          <span class="crate-bar w-[9px] h-3.5 bg-[#cfc3a5] rounded-[1px]"></span>
+          <span class="crate-bar w-[9px] h-3.5 bg-[#cfc3a5] rounded-[1px]"></span>
+        </span>
+        <h3 class="font-display text-2xl font-bold mb-1">16 portions</h3>
+        <p class="desc-text text-[0.85rem] text-[#5b5343] mb-4">Two people, full week, every meal.</p>
+        <p class="price-text font-stamp font-bold text-[1.05rem] text-[#1F3024]">1,760 EGP <span class="text-[0.72rem] text-[#857c64] font-normal">/ week</span></p>
+      </button>
+
+    </div>
+    <p class="portions-note mt-5 font-stamp text-[0.8rem] text-[#5b5343]">Selected — 8 portions / week · 980 EGP, billed weekly, pause or cancel anytime.</p>
+  </div>
+</section>
+
+<!-- ============ SHIPPING FORM ============ -->
+<section class="py-16 md:py-22 bg-[#1F3024] text-[#F5EFDE]" id="shipping">
+  <div class="max-w-[1180px] mx-auto px-6 grid lg:grid-cols-[0.85fr_1.15fr] gap-12 lg:gap-16 items-start">
+    <div>
+      <div class="max-w-[620px] mb-10">
+        <span class="font-stamp text-[0.75rem] font-bold uppercase tracking-[0.12em] text-[#C98A2B] block mb-3">Step two — delivery</span>
+        <h2 class="font-display font-bold text-[1.9rem] md:text-[2.7rem] leading-tight mb-3">Where should the crate land?</h2>
+        <p class="text-[#c9c0a6] text-[1.04rem]">We deliver Sunday through Thursday between 8am and 6pm. You'll get a tracking message the morning of.</p>
+      </div>
+      <div class="border border-[#3a4a3a] rounded p-6 bg-white/[0.04]">
+        <h4 class="font-stamp text-[0.78rem] uppercase tracking-wider text-[#C98A2B] mb-4">Your order so far</h4>
+        <div class="flex justify-between text-[0.92rem] py-2.5 border-b border-[#2c3a2c]">
+          <span>Plan</span><span id="summary-plan">8 portions / week</span>
+        </div>
+        <div class="flex justify-between text-[0.92rem] py-2.5 border-b border-[#2c3a2c]">
+          <span>First delivery</span><span>Next available slot</span>
+        </div>
+        <div class="flex justify-between text-[0.92rem] py-2.5 font-bold">
+          <span>Weekly total</span><span id="summary-price">980 EGP</span>
+        </div>
+      </div>
+    </div>
+
+    <form class="shipping grid sm:grid-cols-2 gap-4" novalidate>
+      <div class="flex flex-col gap-1.5">
+        <label for="fname" class="font-stamp text-[0.7rem] uppercase tracking-wider text-[#c9c0a6]">Full name</label>
+        <input id="fname" name="fname" type="text" placeholder="As written on your ID" required minlength="2"
+          class="field-input bg-[#FAF7F0] border-2 border-transparent rounded px-3.5 py-3 text-[0.95rem] text-[#21281F] focus:border-[#C98A2B] focus:outline-none">
+        <small class="err-msg hidden text-[0.74rem] text-[#e8a3ab]">Enter your full name.</small>
+      </div>
+
+      <div class="flex flex-col gap-1.5">
+        <label for="phone" class="font-stamp text-[0.7rem] uppercase tracking-wider text-[#c9c0a6]">Phone number</label>
+        <input id="phone" name="phone" type="tel" placeholder="01XXXXXXXXX" pattern="01[0-9]{9}" required
+          class="field-input bg-[#FAF7F0] border-2 border-transparent rounded px-3.5 py-3 text-[0.95rem] text-[#21281F] focus:border-[#C98A2B] focus:outline-none">
+        <small class="err-msg hidden text-[0.74rem] text-[#e8a3ab]">Enter a valid Egyptian phone number.</small>
+      </div>
+
+      <div class="flex flex-col gap-1.5 sm:col-span-2">
+        <label for="address" class="font-stamp text-[0.7rem] uppercase tracking-wider text-[#c9c0a6]">Street address</label>
+        <input id="address" name="address" type="text" placeholder="Building, street, area" required minlength="6"
+          class="field-input bg-[#FAF7F0] border-2 border-transparent rounded px-3.5 py-3 text-[0.95rem] text-[#21281F] focus:border-[#C98A2B] focus:outline-none">
+        <small class="err-msg hidden text-[0.74rem] text-[#e8a3ab]">Enter your street address.</small>
+      </div>
+
+      <div class="flex flex-col gap-1.5">
+        <label for="city" class="font-stamp text-[0.7rem] uppercase tracking-wider text-[#c9c0a6]">City</label>
+        <input id="city" name="city" type="text" placeholder="e.g. Tanta" required
+          class="field-input bg-[#FAF7F0] border-2 border-transparent rounded px-3.5 py-3 text-[0.95rem] text-[#21281F] focus:border-[#C98A2B] focus:outline-none">
+        <small class="err-msg hidden text-[0.74rem] text-[#e8a3ab]">Enter your city.</small>
+      </div>
+
+      <div class="flex flex-col gap-1.5">
+        <label for="day" class="font-stamp text-[0.7rem] uppercase tracking-wider text-[#c9c0a6]">Preferred delivery day</label>
+        <select id="day" name="day" required
+          class="field-input bg-[#FAF7F0] border-2 border-transparent rounded px-3.5 py-3 text-[0.95rem] text-[#21281F] focus:border-[#C98A2B] focus:outline-none">
+          <option value="" disabled selected>Choose a day</option>
+          <option>Sunday</option>
+          <option>Monday</option>
+          <option>Tuesday</option>
+          <option>Wednesday</option>
+          <option>Thursday</option>
+        </select>
+      </div>
+
+      <div class="flex flex-col gap-1.5 sm:col-span-2">
+        <label for="notes" class="font-stamp text-[0.7rem] uppercase tracking-wider text-[#c9c0a6]">Delivery notes (optional)</label>
+        <input id="notes" name="notes" type="text" placeholder="Gate code, landmark, anything that helps"
+          class="field-input bg-[#FAF7F0] border-2 border-transparent rounded px-3.5 py-3 text-[0.95rem] text-[#21281F] focus:border-[#C98A2B] focus:outline-none">
+      </div>
+
+      <div class="sm:col-span-2 mt-2 flex items-center gap-4 flex-wrap">
+        <button type="submit" class="font-stamp font-bold uppercase tracking-wide text-[0.85rem] bg-[#C98A2B] text-[#162219] px-7 py-3.5 rounded shadow-[4px_4px_0_#162219] hover:shadow-[6px_6px_0_#162219] hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0 active:translate-y-0 active:shadow-none transition-all">
+          Confirm subscription
+        </button>
+        <p class="text-[0.8rem] text-[#9aa78f]">No payment is taken until you confirm your first crate.</p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="bg-[#162219] text-[#8a9482] py-10 border-t border-[#2c3a2c]">
+  <div class="max-w-[1180px] mx-auto px-6 flex justify-between items-center flex-wrap gap-4 text-[0.82rem]">
+    <span>© 2026 Harvest Box. Packed fresh, not far.</span>
+    <span>support@harvestbox.example</span>
+  </div>
+</footer>
+
+<script>
+  // Portion card interactivity
+  const cards = document.querySelectorAll('.portion-card');
+  const noteEl = document.querySelector('.portions-note');
+  const summaryPlan = document.getElementById('summary-plan');
+  const summaryPrice = document.getElementById('summary-price');
+
+  function selectCard(card){
+    cards.forEach(c => c.setAttribute('aria-pressed','false'));
+    card.setAttribute('aria-pressed','true');
+    const portions = card.dataset.portions;
+    const price = Number(card.dataset.price).toLocaleString();
+    noteEl.textContent = `Selected — ${portions} portions / week · ${price} EGP, billed weekly, pause or cancel anytime.`;
+    summaryPlan.textContent = `${portions} portions / week`;
+    summaryPrice.textContent = `${price} EGP`;
+  }
+
+  cards.forEach(card => {
+    card.addEventListener('click', () => selectCard(card));
+  });
+
+  // Shipping form validation feedback
+  const form = document.querySelector('form.shipping');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    if(!form.checkValidity()){
+      form.querySelectorAll('input,select').forEach(el=>{
+        if(!el.checkValidity()) el.reportValidity();
+      });
+      return;
+    }
+    alert('Subscription confirmed. This is a front-end demo — no data was sent anywhere.');
+  });
+</script>
+
+</body>
+</html>
